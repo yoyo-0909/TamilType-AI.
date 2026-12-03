@@ -3,87 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b18">
-<meta name="description" content="Speak in Tamil and get accurate, editable Tamil text.">
-<title>TamilType — Tamil Voice Typing</title>
+<meta name="theme-color" content="#090b19">
+<meta name="description" content="TamilType turns your spoken Tamil into editable text. Fast, private Tamil voice typing built for Android.">
+<title>TamilType — Speak Tamil. Get Text.</title>
 <style>
-:root{color-scheme:light;--ink:#14211d;--muted:#69766f;--green:#176b50;--mint:#e8f4ee;--line:#e4eae6;--paper:#fbfcfa}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;min-height:100vh}
-main{width:min(100% - 30px,760px);margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(38px,9vh,72px)}.brand{display:flex;gap:10px;align-items:center;font-weight:760;font-size:19px;letter-spacing:-.5px}.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}.privacy{font-size:11px;color:var(--muted);background:#f0f3f0;border-radius:99px;padding:8px 10px}
-.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--green);font-weight:750;margin-bottom:13px}h1{font-size:clamp(38px,9vw,60px);line-height:1.03;letter-spacing:-2.6px;margin:0 0 14px;font-weight:780}.sub{font-size:15px;line-height:1.65;color:var(--muted);margin:0 0 28px;max-width:540px}
-.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:16px;box-shadow:0 12px 35px #19392a0a}.paneltop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.paneltop strong{font-size:14px}.lang{font-size:12px;color:var(--green);font-weight:700;background:var(--mint);padding:7px 10px;border-radius:99px}
-textarea{display:block;width:100%;min-height:210px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:22px/1.8 -apple-system,BlinkMacSystemFont,"Noto Sans Tamil","Latha",sans-serif;padding:8px 2px}textarea::placeholder{color:#a3ada7}.meta{display:flex;justify-content:space-between;color:#89948e;font-size:12px;border-top:1px solid #f0f2f0;padding-top:12px}
-.actions{display:flex;gap:9px;margin-top:16px}.btn{border:0;border-radius:14px;min-height:52px;padding:0 15px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;-webkit-tap-highlight-color:transparent}.record{flex:1;background:var(--green);color:white}.record.active{background:#b43d3d}.record:disabled{opacity:.65}.secondary{background:#f0f4f1;color:var(--ink)}.secondary:disabled{opacity:.4}.mic{font-size:17px}.status{min-height:24px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:13px 2px 0}.status.live{color:#b43d3d}.status.error{color:#a33b35}
-.tip{display:flex;gap:11px;margin:20px 4px 0;color:var(--muted);font-size:13px;line-height:1.55}.tip b{color:var(--ink)}.tipicon{font-size:17px}footer{text-align:center;color:#9aa39e;font-size:12px;margin-top:48px}
-@media(min-width:650px){main{padding-top:32px}header{margin-bottom:68px}.panel{padding:24px}textarea{min-height:260px}}
+:root{color-scheme:dark;--bg:#090b19;--panel:#14182b;--panel2:#1a2038;--ink:#f6f7ff;--muted:#9ba4c3;--line:#ffffff17;--violet:#a78bfa;--cyan:#67e8f9;--pink:#f0abfc;--green:#a7f3d0;--shadow:0 28px 80px #0008}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#46318a55,transparent 34%),radial-gradient(ellipse at 88% 25%,#0c8a9b33,transparent 30%),linear-gradient(145deg,#090b19,#101329 58%,#090b19);overflow-x:hidden}
+button,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.55;animation:float 12s ease-in-out infinite}.orb.one{width:230px;height:230px;right:-95px;top:16%;background:radial-gradient(circle at 30% 28%,#fff9,#a78bfa88 24%,#673de022 68%,transparent 72%);box-shadow:inset -18px -22px 40px #080a1c99}.orb.two{width:150px;height:150px;left:-80px;bottom:8%;background:radial-gradient(circle at 35% 30%,#fff8,#67e8f977 30%,#1c6caa11 70%,transparent 74%);animation-delay:-5s}@keyframes float{50%{transform:translate3d(0,-18px,0) rotate(7deg)}}
+.shell{position:relative;z-index:1;width:min(100% - 32px,1040px);margin:auto;padding:22px 0 38px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.6px;font-size:19px}.brandmark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-family:serif;font-size:25px;color:#101329;background:linear-gradient(145deg,#e9ddff,#9a7cff 52%,#61dff0);box-shadow:inset 1px 1px 2px #fff9,0 8px 25px #9272ff55;transform:rotate(-7deg)}.topright{display:flex;align-items:center;gap:8px}.secure{font-size:11px;color:#b7f5df;border:1px solid #9af0d333;background:#82f4c50d;padding:8px 11px;border-radius:99px;white-space:nowrap}.history-toggle{border:1px solid var(--line);background:#ffffff0b;color:var(--ink);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700}
+.hero{max-width:710px;margin:0 auto 28px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d7caff;background:#a78bfa15;border:1px solid #c4b5fd30;border-radius:99px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.eyedot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(38px,8vw,66px);line-height:1.02;letter-spacing:-3px;margin:17px 0 12px;font-weight:850}h1 span{background:linear-gradient(95deg,#c4b5fd,#67e8f9 55%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.subtitle{color:var(--muted);font-size:14px;line-height:1.7;max-width:550px;margin:0 auto}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}.glass{background:linear-gradient(145deg,#ffffff13,#ffffff06 42%,#a78bfa0b);border:1px solid #ffffff20;border-radius:25px;box-shadow:var(--shadow),inset 1px 1px 0 #ffffff16;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.editor{padding:19px;position:relative;overflow:hidden}.editor:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-150px;top:-165px;background:radial-gradient(circle,#a78bfa35,transparent 70%);pointer-events:none}.editorhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;position:relative}.sectionname{font-size:13px;font-weight:800;letter-spacing:.1px}.language{font-size:11px;color:#c9c0ff;background:#a78bfa16;border:1px solid #a78bfa35;padding:7px 10px;border-radius:99px}
+.textwrap{position:relative;background:#080b19a8;border:1px solid #ffffff16;border-radius:18px;padding:12px 13px 10px;box-shadow:inset 0 12px 28px #0003;transition:border-color .2s,box-shadow .2s}.textwrap:focus-within{border-color:#9c8cff80;box-shadow:0 0 0 3px #a78bfa13,inset 0 12px 28px #0003}textarea{width:100%;min-height:230px;resize:vertical;border:0;outline:0;background:transparent;color:#f4f1ff;font-family:ui-sans-serif,system-ui,"Noto Sans Tamil","Latha",sans-serif;font-size:21px;line-height:1.85;letter-spacing:.1px;padding:4px 2px}textarea::placeholder{color:#6f789a;font-size:17px}.textmeta{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff12;padding:10px 2px 0;color:#818baa;font-size:11px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{min-height:47px;border:1px solid transparent;border-radius:14px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:800;transition:transform .18s,filter .18s,background .18s}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.35;cursor:not-allowed}.primary{flex:1;min-width:155px;color:#111329;background:linear-gradient(110deg,#c4b5fd,#8e9bff 52%,#67e8f9);box-shadow:0 9px 25px #8d82ff33,inset 0 1px 0 #fff}.primary.recording{background:linear-gradient(110deg,#fda4af,#fb7185);color:#2a0710;box-shadow:0 9px 25px #fb718533}.secondary{background:#ffffff0b;border-color:#ffffff17;color:#e7e8fa}.secondary:active{background:#ffffff17}.btnicon{font-size:15px;line-height:1}.status{min-height:23px;margin:12px 2px 0;color:#aeb8d4;font-size:11px;line-height:1.6}.status.live{color:#fda4af}.status.error{color:#fca5a5}.status.good{color:#a7f3d0}
+.side{display:grid;gap:14px}.sidecard{padding:16px;border-radius:21px}.sidehead{font-size:12px;font-weight:850;margin:0 0 12px}.mic-visual{height:112px;border-radius:17px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#a78bfa28,transparent 62%),linear-gradient(145deg,#ffffff0b,#ffffff02);border:1px solid #ffffff12}.mic-orb{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#e5dcff,#a78bfa 55%,#67e8f9);color:#15152d;font-size:25px;box-shadow:inset 2px 2px 4px #fff9,0 10px 30px #a78bfa55;transform:rotate(-8deg)}.mic-orb.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:rotate(0) scale(1.08);box-shadow:0 0 0 12px #fb71851a,0 0 34px #fb718577}}.sidecopy{font-size:11px;color:var(--muted);line-height:1.65;margin:11px 1px 0}.tips{display:grid;gap:10px}.tiprow{display:flex;gap:10px;align-items:flex-start;color:#c2c9df;font-size:11px;line-height:1.5}.tipicon{width:25px;height:25px;flex:0 0 25px;border-radius:9px;display:grid;place-items:center;background:#a78bfa16;color:#d7caff;font-size:12px}.tiprow b{color:#f3f1ff}
+.quicktools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolchip{border:1px solid #ffffff16;background:#ffffff08;color:#c8cde2;border-radius:99px;padding:8px 11px;font-size:10px;font-weight:750}
+.history-panel{display:none;margin-top:16px;padding:16px}.history-panel.open{display:block}.history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.history-list{display:grid;gap:8px}.history-item{display:flex;align-items:center;gap:10px;padding:11px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff10}.history-text{min-width:0;flex:1}.history-text strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-text span{display:block;color:#8791b1;font-size:10px;margin-top:4px}.history-actions{display:flex;gap:6px}.mini{border:1px solid #ffffff1a;background:#ffffff0c;color:#e7e8fa;border-radius:9px;padding:7px 9px;font-size:10px}.empty{color:#8993b1;font-size:11px;padding:10px 2px}
+footer{text-align:center;color:#697392;font-size:10px;margin-top:25px;letter-spacing:.4px}.toast{position:fixed;z-index:10;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eef0ff;color:#111329;padding:11px 16px;border-radius:99px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #0007;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.shell{width:min(100% - 24px,600px);padding-top:16px}.topbar{margin-bottom:27px}.hero{margin-bottom:22px}.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.sidecard{padding:14px}.mic-visual{height:85px}.editor{padding:14px}.glass{border-radius:21px}textarea{min-height:210px;font-size:20px}.orb.one{width:170px;height:170px;right:-95px}.sidecard:last-child{grid-column:1/-1}}
+@media(max-width:420px){.secure{display:none}.topbar{margin-bottom:24px}h1{letter-spacing:-2px}.subtitle{font-size:12px}.side{grid-template-columns:1fr}.sidecard:last-child{grid-column:auto}.mic-visual{height:82px}.controls{gap:7px}.btn{padding:0 11px}.primary{min-width:100%}.textwrap{padding:10px}.language{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main>
-<header><div class="brand"><span class="mark">த</span><span>TamilType</span></div><span class="privacy">Private by design</span></header>
-<section><div class="eyebrow">Tamil voice typing</div><h1>Your Tamil.<br>In text.</h1><p class="sub">Tap record, speak naturally in Tamil, and let AI turn your voice into editable text you can copy anywhere.</p></section>
-<section class="panel" aria-label="Tamil transcription">
-<div class="paneltop"><strong>Your transcription</strong><span class="lang">தமிழ் · ta-IN</span></div>
-<textarea id="output" lang="ta" placeholder="இங்கே உங்கள் உரை தோன்றும்… அல்லது தட்டச்சு செய்யத் தொடங்குங்கள்." spellcheck="false" autocapitalize="sentences"></textarea>
-<div class="meta"><span id="state">Ready when you are</span><span id="count">0 characters</span></div>
-<div class="actions">
-<button class="btn record" id="record" type="button"><span class="mic" id="mic">●</span><span id="recordLabel">Start speaking</span></button>
-<button class="btn secondary" id="copy" type="button" disabled>Copy</button>
-<button class="btn secondary" id="clear" type="button" disabled>Clear</button>
-</div>
-<p class="status" id="status" role="status" aria-live="polite">Tap Start speaking and allow microphone access.</p>
+<div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
+<main class="shell">
+<header class="topbar">
+ <div class="brand"><span class="brandmark">த</span><span>TamilType</span></div>
+ <div class="topright"><span class="secure">● Your words stay yours</span><button class="history-toggle" id="historyToggle" type="button">History <span id="historyCount">0</span></button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow"><span class="eyedot"></span> Tamil voice studio</div>
+ <h1>Speak Tamil.<br><span>Get it in text.</span></h1>
+ <p class="subtitle">Your voice, beautifully written. Record naturally in Tamil, edit your words, then copy or share them anywhere.</p>
 </section>
-<div class="tip"><span class="tipicon">ⓘ</span><span><b>Works on iPhone:</b> TamilType records audio in Safari and transcribes it with AI. You can also tap the text box and use the microphone on your iPhone keyboard for Apple's built-in dictation.</span></div>
-<footer>Made for the way you speak.</footer>
+<section class="workspace">
+ <div>
+  <section class="glass editor" aria-label="Tamil transcription editor">
+   <div class="editorhead"><span class="sectionname">Your transcription</span><span class="language">தமிழ் · தமிழ் எழுத்து</span></div>
+   <div class="textwrap">
+    <textarea id="output" lang="ta" placeholder="இங்கே உங்கள் தமிழ் உரை தோன்றும்…&#10;&#10;பேசத் தொடங்குங்கள் அல்லது இங்கே தட்டச்சு செய்யுங்கள்." spellcheck="false" autocapitalize="sentences"></textarea>
+    <div class="textmeta"><span id="state">Ready to listen</span><span><b id="count">0</b> characters · <b id="words">0</b> words</span></div>
+   </div>
+   <div class="controls">
+    <button class="btn primary" id="record" type="button"><span class="btnicon" id="micIcon">●</span><span id="recordLabel">Start recording</span></button>
+    <button class="btn secondary" id="copy" type="button" disabled><span class="btnicon">▣</span>Copy</button>
+    <button class="btn secondary" id="share" type="button" disabled><span class="btnicon">↗</span>Share</button>
+    <button class="btn secondary" id="download" type="button" disabled><span class="btnicon">↓</span>Save .txt</button>
+   </div>
+   <div class="quicktools">
+    <button class="toolchip" id="clean" type="button">✦ Clean spacing</button>
+    <button class="toolchip" id="save" type="button">＋ Save to history</button>
+    <button class="toolchip" id="clear" type="button">Clear text</button>
+   </div>
+   <p class="status" id="status" role="status" aria-live="polite">Tap Start recording and allow microphone access.</p>
+  </section>
+  <section class="glass history-panel" id="historyPanel" aria-label="Transcription history">
+   <div class="history-head"><span class="sectionname">Recent transcriptions</span><button class="mini" id="clearHistory" type="button">Clear history</button></div>
+   <div class="history-list" id="historyList"><div class="empty">Your saved text will appear here.</div></div>
+  </section>
+ </div>
+ <aside class="side">
+  <section class="glass sidecard">
+   <h2 class="sidehead">Voice studio</h2>
+   <div class="mic-visual"><div class="mic-orb" id="micOrb">♫</div></div>
+   <p class="sidecopy">Speak clearly and naturally. TamilType turns your recording into editable Tamil text.</p>
+  </section>
+  <section class="glass sidecard">
+   <h2 class="sidehead">Make it yours</h2>
+   <div class="tips">
+    <div class="tiprow"><span class="tipicon">01</span><span><b>Speak freely</b><br>Use your everyday Tamil.</span></div>
+    <div class="tiprow"><span class="tipicon">02</span><span><b>Edit anything</b><br>Fix names and punctuation.</span></div>
+    <div class="tiprow"><span class="tipicon">03</span><span><b>Take it anywhere</b><br>Copy, share or save as text.</span></div>
+   </div>
+  </section>
+  <section class="glass sidecard">
+   <h2 class="sidehead">Built for Android</h2>
+   <p class="sidecopy" style="margin-top:0">For the best experience, open TamilType in Chrome, use a secure connection, and allow microphone access when asked.</p>
+  </section>
+ </aside>
+</section>
+<footer>TAMILTYPE · A SIMPLE SPACE FOR YOUR WORDS</footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=> {
- const out=document.getElementById('output'),rec=document.getElementById('record'),label=document.getElementById('recordLabel'),mic=document.getElementById('mic'),copy=document.getElementById('copy'),clear=document.getElementById('clear'),status=document.getElementById('status'),state=document.getElementById('state'),count=document.getElementById('count');
- let recorder=null,stream=null,chunks=[],recording=false,processing=false,limitTimer=null;
- function update(){const has=out.value.length>0;copy.disabled=!has;clear.disabled=!has;count.textContent=out.value.length+' characters';}
- function say(message,kind){status.textContent=message;status.className='status'+(kind?' '+kind:'');}
- function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
- function setRecording(v){recording=v;rec.classList.toggle('active',v);label.textContent=v?'Stop & transcribe':'Start speaking';mic.textContent=v?'■':'●';state.textContent=v?'Recording…':(processing?'Transcribing…':'Ready when you are');}
+ const $=id=>document.getElementById(id);
+ const out=$('output'),rec=$('record'),label=$('recordLabel'),micIcon=$('micIcon'),copy=$('copy'),share=$('share'),download=$('download'),clear=$('clear'),save=$('save'),clean=$('clean'),status=$('status'),state=$('state'),count=$('count'),words=$('words'),micOrb=$('micOrb');
+ let recorder=null,stream=null,chunks=[],recording=false,processing=false,limitTimer=null,toastTimer=null;
+ const HISTORY_KEY='tamiltype_history_v2';
+ function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{return[]}}
+ function notify(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+ function say(message,kind=''){status.textContent=message;status.className='status'+(kind?' '+kind:'')}
+ function update(){const value=out.value.trim();const has=!!value;copy.disabled=!has;share.disabled=!has;download.disabled=!has;clear.disabled=!has;save.disabled=!has;clean.disabled=!has;count.textContent=out.value.length.toLocaleString();words.textContent=value?value.split(/\s+/u).length.toLocaleString():'0'}
+ function setRecording(value){recording=value;rec.classList.toggle('recording',value);label.textContent=value?'Stop & transcribe':'Start recording';micIcon.textContent=value?'■':'●';micOrb.classList.toggle('pulse',value);micOrb.textContent=value?'●':'♫';state.textContent=value?'Listening…':(processing?'Transcribing…':'Ready to listen')}
+ function stopTracks(){if(stream){stream.getTracks().forEach(track=>track.stop());stream=null}}
  async function transcribe(blob){
-   if(!blob||blob.size<1000){say('No clear audio was captured. Please try speaking again.','error');return;}
-   processing=true;rec.disabled=true;state.textContent='Transcribing…';say('Sending your recording securely for Tamil transcription…');
-   try{
-     const data=new FormData();const type=blob.type||'audio/mp4';const ext=type.includes('webm')?'webm':(type.includes('wav')?'wav':(type.includes('mpeg')?'mp3':'m4a'));
-     data.append('audio',blob,'tamil-recording.'+ext);
-     const response=await fetch('/api/transcribe',{method:'POST',body:data});
-     const result=await response.json().catch(()=>({}));
-     if(!response.ok)throw new Error(result.error||'Transcription failed. Please try again.');
-     const text=(result.text||'').trim();
-     if(!text)throw new Error('I could not hear any words clearly. Please try again.');
-     out.value+=(out.value.trim()?'\n':'')+text;update();say('Tamil transcription complete. You can edit or copy the text.');out.focus();
-   }catch(error){say(error.message||'Could not transcribe this recording. Please try again.','error');}
-   finally{processing=false;rec.disabled=false;state.textContent='Ready when you are';}
+  if(!blob||blob.size<900){say('Audio was too short. Please try recording again.','error');return}
+  processing=true;rec.disabled=true;state.textContent='Transcribing…';say('Your recording is being transcribed securely…');
+  try{
+   const form=new FormData(),type=blob.type||'audio/webm';const ext=type.includes('mp4')?'m4a':(type.includes('ogg')?'ogg':'webm');
+   form.append('audio',blob,'tamil-recording.'+ext);
+   const response=await fetch('/api/transcribe',{method:'POST',body:form});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||'Transcription failed. Please try again.');
+   const text=(result.text||'').trim();if(!text)throw new Error('No words were detected. Try speaking a little closer to your phone.');
+   out.value+=(out.value.trim()?'\n':'')+text;update();say('Done! Your Tamil text is ready to edit.','good');out.focus();
+  }catch(error){say(error.message||'Could not transcribe. Check your connection and try again.','error')}
+  finally{processing=false;rec.disabled=false;state.textContent='Ready to listen'}
  }
  async function startRecording(){
-   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
-     say('Audio recording is not supported here. Tap the text box and use the microphone on your iPhone keyboard.','error');out.focus();return;
-   }
-   try{
-     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-     chunks=[];
-     let options={};
-     if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4'))options.mimeType='audio/mp4';
-     else if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';
-     recorder=new MediaRecorder(stream,options);
-     recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-     recorder.onerror=()=>{stopTracks();setRecording(false);say('Recording failed. Please check microphone access and try again.','error');};
-     recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/mp4'});stopTracks();setRecording(false);clearTimeout(limitTimer);transcribe(blob);};
-     recorder.start(1000);setRecording(true);say('Listening… speak naturally in Tamil. Tap Stop when you finish.','live');
-     limitTimer=setTimeout(()=>{if(recorder&&recorder.state==='recording'){say('One-minute recording limit reached. Transcribing now.');recorder.stop();}},60000);
-   }catch(error){stopTracks();setRecording(false);say(error.name==='NotAllowedError'?'Microphone permission is blocked. Allow it in iPhone Settings or Safari website settings, then try again.':'Could not start the microphone. Check that this page is open in Safari over HTTPS.','error');}
+  if(!window.isSecureContext){say('Microphone needs a secure HTTPS connection. Open the official TamilType website.','error');return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('This browser does not support audio recording. Open TamilType in the latest Chrome browser on Android.','error');return}
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+   chunks=[];let options={};
+   if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';
+   else if(MediaRecorder.isTypeSupported('audio/webm'))options.mimeType='audio/webm';
+   recorder=new MediaRecorder(stream,{...options,audioBitsPerSecond:64000});
+   recorder.ondataavailable=event=>{if(event.data?.size)chunks.push(event.data)};
+   recorder.onerror=()=>{stopTracks();setRecording(false);say('Recording stopped unexpectedly. Please try again.','error')};
+   recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});stopTracks();setRecording(false);clearTimeout(limitTimer);transcribe(blob)};
+   recorder.start(1000);setRecording(true);say('Listening… speak naturally in Tamil. Tap Stop when you finish.','live');
+   limitTimer=setTimeout(()=>{if(recorder?.state==='recording'){say('The 60-second recording limit was reached. Transcribing now.');recorder.stop()}},60000);
+  }catch(error){stopTracks();setRecording(false);say(error.name==='NotAllowedError'?'Microphone permission was denied. Allow it in Chrome site settings, then try again.':error.name==='NotFoundError'?'No microphone was found on this device.':'Could not start the microphone. Close other apps using your mic and try again.','error')}
  }
- rec.addEventListener('click',()=>{if(processing)return;if(recording){if(recorder&&recorder.state==='recording')recorder.stop();}else startRecording();});
+ function saveHistory(){const text=out.value.trim();if(!text){notify('There is no text to save');return}let items=getHistory();items.unshift({id:Date.now(),text,created:new Date().toISOString()});items=items.slice(0,20);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(items));renderHistory();notify('Saved to your history')}catch{notify('Storage is full. Clear old history first')}}
+ function renderHistory(){const items=getHistory();$('historyCount').textContent=items.length;const list=$('historyList');if(!items.length){list.innerHTML='<div class="empty">Your saved text will appear here.</div>';return}list.innerHTML='';items.forEach(item=>{const row=document.createElement('div');row.className='history-item';const info=document.createElement('div');info.className='history-text';const title=document.createElement('strong');title.textContent=item.text;const date=document.createElement('span');date.textContent=new Date(item.created).toLocaleString();info.append(title,date);const actions=document.createElement('div');actions.className='history-actions';const load=document.createElement('button');load.className='mini';load.textContent='Open';load.addEventListener('click',()=>{out.value=item.text;update();$('historyPanel').classList.remove('open');say('Saved transcription loaded.','good');out.focus()});const remove=document.createElement('button');remove.className='mini';remove.textContent='×';remove.setAttribute('aria-label','Delete saved transcription');remove.addEventListener('click',()=>{localStorage.setItem(HISTORY_KEY,JSON.stringify(getHistory().filter(x=>x.id!==item.id)));renderHistory()});actions.append(load,remove);row.append(info,actions);list.append(row)})}
+ rec.addEventListener('click',()=>{if(processing)return;if(recording){if(recorder?.state==='recording')recorder.stop()}else startRecording()});
  out.addEventListener('input',update);
- copy.addEventListener('click',async()=>{if(!out.value)return;try{await navigator.clipboard.writeText(out.value);say('Copied. Paste your Tamil text anywhere.');}catch(e){out.focus();out.select();say('Select the text and choose Copy from your device menu.');}});
- clear.addEventListener('click',()=>{if(recording&&recorder)recorder.stop();out.value='';update();say('Text cleared. Ready for a fresh start.');});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording&&recorder&&recorder.state==='recording'){recorder.stop();say('Recording paused because the page went into the background.');}});
- update();
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.value);say('Copied. Paste your Tamil text anywhere.','good');notify('Copied to clipboard')}catch{out.focus();out.select();say('Select the text and choose Copy from the menu.')}});
+ share.addEventListener('click',async()=>{if(!out.value.trim())return;if(navigator.share){try{await navigator.share({title:'TamilType transcription',text:out.value})}catch(error){if(error.name!=='AbortError')say('Sharing was cancelled.')}}else{try{await navigator.clipboard.writeText(out.value);notify('Sharing is not available here. Text copied instead')}catch{say('Use Copy to share your text.')}}});
+ download.addEventListener('click',()=>{const blob=new Blob([out.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tamiltype-transcription.txt';a.click();URL.revokeObjectURL(url);notify('Text file saved')});
+ clean.addEventListener('click',()=>{out.value=out.value.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/[ \t]{2,}/g,' ').trim();update();say('Extra spaces and blank lines cleaned.','good')});
+ save.addEventListener('click',saveHistory);
+ clear.addEventListener('click',()=>{if(recording&&recorder?.state==='recording')recorder.stop();out.value='';update();say('Text cleared. Ready for a fresh recording.');});
+ $('historyToggle').addEventListener('click',()=>{$('historyPanel').classList.toggle('open');renderHistory();if($('historyPanel').classList.contains('open'))$('historyPanel').scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('clearHistory').addEventListener('click',()=>{if(!getHistory().length)return;localStorage.removeItem(HISTORY_KEY);renderHistory();notify('History cleared')});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording&&recorder?.state==='recording'){recorder.stop();say('Recording stopped because you left the page.','error')}});
+ renderHistory();update();
 })();
 </script>
-</body></html>
+</body>
+</html>
